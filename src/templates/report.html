@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NBA Fantasy Rank 2025-26</title>
+<style>
+:root{
+  --bg:#07080f; --panel:rgba(255,255,255,.04); --line:rgba(255,255,255,.09);
+  --text:#e8eaf3; --muted:#8b90a7;
+  --G:#ff5d73; --F:#2ee6c5; --C:#a78bfa;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;
+  background-image:radial-gradient(900px 500px at 8% -10%,rgba(255,93,115,.16),transparent 60%),
+  radial-gradient(900px 500px at 92% -5%,rgba(167,139,250,.16),transparent 60%),
+  radial-gradient(800px 500px at 50% 110%,rgba(46,230,197,.10),transparent 60%);background-attachment:fixed}
+.wrap{max-width:1320px;margin:0 auto;padding:40px 24px 80px}
+header h1{font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-.03em;
+  background:linear-gradient(90deg,var(--G),var(--F) 50%,var(--C));-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{color:var(--muted);margin-top:6px;max-width:760px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 8px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 16px;backdrop-filter:blur(10px)}
+.chip b{display:block;font-size:20px;letter-spacing:-.02em}
+.chip span{color:var(--muted);font-size:12px}
+nav{display:flex;gap:6px;margin:26px 0 18px;padding:5px;background:var(--panel);border:1px solid var(--line);border-radius:14px;width:fit-content;max-width:100%;overflow-x:auto}
+nav button{all:unset;cursor:pointer;padding:9px 18px;border-radius:10px;color:var(--muted);font-weight:600;white-space:nowrap;transition:.2s}
+nav button:hover{color:var(--text)}
+nav button.on{background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.05));color:#fff;box-shadow:0 0 0 1px var(--line) inset}
+section{display:none}section.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;backdrop-filter:blur(14px)}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+input[type=search]{flex:1;min-width:200px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--text);font:inherit;outline:none}
+input[type=search]:focus{border-color:rgba(255,255,255,.3)}
+.pills{display:flex;gap:6px}
+.pill{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:13px;color:var(--muted);transition:.2s}
+.pill.on{color:#071014;border-color:transparent;background:#fff}
+.pill[data-p=G].on{background:var(--G)}.pill[data-p=F].on{background:var(--F)}.pill[data-p=C].on{background:var(--C)}
+.tablewrap{max-height:72vh;overflow:auto;border-radius:14px}
+table{width:100%;border-collapse:separate;border-spacing:0 3px;font-variant-numeric:tabular-nums}
+th{position:sticky;top:0;background:#0d0f1a;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:10px 8px;text-align:center;cursor:pointer;z-index:2;user-select:none}
+th:hover{color:var(--text)}
+th.l,td.l{text-align:left}
+td{padding:8px;text-align:center;background:rgba(255,255,255,.025)}
+td:first-child{border-radius:10px 0 0 10px}td:last-child{border-radius:0 10px 10px 0}
+tr:hover td{background:rgba(255,255,255,.07)}
+.rk{font-weight:800;color:#fff}
+.nm{font-weight:600}
+.tag{display:inline-block;min-width:30px;padding:2px 9px;border-radius:999px;font-weight:700;font-size:12px;color:#071014}
+.tag.G{background:var(--G)}.tag.F{background:var(--F)}.tag.C{background:var(--C)}
+.team{color:var(--muted)}
+.heat{font-weight:600}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:1100px){.grid3{grid-template-columns:1fr}}
+.pc h3{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:18px}
+.pc h3 i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.pc .tablewrap{max-height:70vh}
+.pc td,.pc th{padding:7px 4px;font-size:12.5px}
+.note{color:var(--muted);font-size:12.5px;margin:0 2px 12px}
+.plot{width:100%;height:68vh;min-height:480px}
+.plot.s{height:520px}
+.sw{display:flex;gap:16px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+label.tg{display:flex;gap:8px;align-items:center;color:var(--muted);cursor:pointer;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>NBA Fantasy Rank · 2025-26</h1>
+  <p>Players ranked by the first principal component of nine fantasy categories (FG%, FT%, 3PM, PTS, REB, AST, STL, BLK, TOV — turnovers inverted). Per-game regular-season stats from ESPN.</p>
+  <div class="chips" id="chips"></div>
+</header>
+<nav id="tabs">
+  <button data-t="overall" class="on">Overall Rank</button>
+  <button data-t="pca">PCA Map</button>
+  <button data-t="bypos">Rank by Position</button>
+  <button data-t="pcapos">PCA by Position</button>
+</nav>
+
+<section id="overall" class="on"><div class="card">
+  <div class="tools">
+    <input type="search" id="q" placeholder="Search player or team…">
+    <div class="pills" id="pf"><button class="pill on" data-p="ALL">All</button><button class="pill" data-p="G">G</button><button class="pill" data-p="F">F</button><button class="pill" data-p="C">C</button></div>
+  </div>
+  <div class="tablewrap"><table id="t1"></table></div>
+</div></section>
+
+<section id="pca"><div class="card">
+  <div class="sw"><label class="tg"><input type="checkbox" id="arrows" checked> Show stat vectors</label><span class="note" style="margin:0">Labels: top 30 players. Hover any dot for details. Right on PC1 = better fantasy value.</span></div>
+  <div id="p1" class="plot"></div>
+</div></section>
+
+<section id="bypos"><div class="grid3" id="posgrid"></div></section>
+
+<section id="pcapos"><div class="grid3" id="pgrid"></div></section>
+</div>
+
+<script>/*PLOTLY*/</script>
+<script>
+const D = /*DATA*/;
+const P = D.players, COL = D.colors, POS = ['G','F','C'];
+const NAMES = {G:'Guards',F:'Forwards',C:'Centers'};
+const fmt = (v,d=1)=>Number(v).toFixed(d);
+const COLS = [
+  {k:'PTS',d:1},{k:'REB',d:1},{k:'AST',d:1},{k:'STL',d:1},{k:'BLK',d:1},{k:'TOV',d:1,inv:true},
+  {k:'FG3M',h:'3PM',d:1},{k:'FG_PCT',h:'FG%',d:1,pct:true},{k:'FT_PCT',h:'FT%',d:1,pct:true}
+];
+// percentile-based heat (robust to outliers)
+const rankMaps = {};
+COLS.concat([{k:'PC1'}]).forEach(c=>{
+  const s = P.map(p=>p[c.k]).sort((a,b)=>a-b);
+  rankMaps[c.k] = v => { let lo=0,hi=s.length; while(lo<hi){const m=(lo+hi)>>1; if(s[m]<v) lo=m+1; else hi=m;} return lo/(s.length-1); };
+});
+const heat = (k,v,inv)=>{ let t = rankMaps[k](v); if(inv) t = 1-t; return `background:hsla(${8+t*142},72%,46%,${.16+.30*Math.abs(t-.5)*2})`; };
+const val = (c,v)=> c.pct ? fmt(v*100,1) : fmt(v,c.d);
+
+// chips
+document.getElementById('chips').innerHTML = [
+  [P.length,'players ranked'],[P[0].PLAYER_NAME,'#1 overall'],
+  [(D.var[0]*100).toFixed(1)+'%','variance in PC1'],[((D.var[0]+D.var[1])*100).toFixed(1)+'%','variance in PC1+PC2']
+].map(([a,b])=>`<div class="chip"><b>${a}</b><span>${b}</span></div>`).join('');
+
+// tabs
+const tabs = document.querySelectorAll('#tabs button');
+tabs.forEach(b=>b.onclick=()=>{
+  tabs.forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));
+  setTimeout(()=>{ if(b.dataset.t==='pca') drawMain(); if(b.dataset.t==='pcapos') drawPos(); },30);
+});
+
+// table builder
+function tableHTML(rows, opts={}){
+  const rk = opts.posRank ? 'POS_RANK' : 'RANK';
+  const cs = COLS.slice(0, opts.compact ? 6 : 9);
+  const head = `<tr><th data-s="${rk}">#</th><th class="l" data-s="PLAYER_NAME">Player</th>${opts.noPos?'':'<th data-s="POSITION">Pos</th>'}<th data-s="TEAM_ABBREVIATION">Team</th><th data-s="PC1">Score</th>${cs.map(c=>`<th data-s="${c.k}">${c.h||c.k}</th>`).join('')}</tr>`;
+  const body = rows.map(p=>`<tr><td class="rk">${p[rk]}</td><td class="l nm">${p.PLAYER_NAME}</td>${opts.noPos?'':`<td><span class="tag ${p.POSITION}">${p.POSITION}</span></td>`}<td class="team">${p.TEAM_ABBREVIATION||''}</td><td class="heat" style="${heat('PC1',p.PC1)}">${fmt(p.PC1,2)}</td>${cs.map(c=>`<td class="heat" style="${heat(c.k,p[c.k],c.inv)}">${val(c,p[c.k])}</td>`).join('')}</tr>`).join('');
+  return head+body;
+}
+// overall table with search / filter / sort
+let filt='ALL', sortK='RANK', sortDir=1;
+const ASC_KEYS = ['RANK','PLAYER_NAME','POSITION','TEAM_ABBREVIATION','TOV'];
+function renderOverall(){
+  const q = document.getElementById('q').value.toLowerCase();
+  let rows = P.filter(p=>(filt==='ALL'||p.POSITION===filt)&&(p.PLAYER_NAME.toLowerCase().includes(q)||(p.TEAM_ABBREVIATION||'').toLowerCase().includes(q)));
+  rows = rows.slice().sort((a,b)=>{const x=a[sortK],y=b[sortK];return (typeof x==='string'?String(x).localeCompare(y):x-y)*sortDir});
+  const t = document.getElementById('t1'); t.innerHTML = tableHTML(rows);
+  t.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.s; if(sortK===k) sortDir*=-1; else {sortK=k; sortDir=ASC_KEYS.includes(k)?1:-1;} renderOverall();});
+}
+document.getElementById('q').oninput = renderOverall;
+document.querySelectorAll('#pf .pill').forEach(b=>b.onclick=()=>{filt=b.dataset.p;document.querySelectorAll('#pf .pill').forEach(x=>x.classList.toggle('on',x===b));renderOverall();});
+renderOverall();
+
+// rank by position
+document.getElementById('posgrid').innerHTML = POS.map(pos=>{
+  const rows = P.filter(p=>p.POSITION===pos).sort((a,b)=>a.POS_RANK-b.POS_RANK);
+  return `<div class="card pc"><h3><i style="background:${COL[pos]};box-shadow:0 0 14px ${COL[pos]}"></i>${NAMES[pos]} <span class="note" style="margin:0">${rows.length} players</span></h3><div class="tablewrap"><table>${tableHTML(rows,{posRank:true,noPos:true,compact:true})}</table></div></div>`;
+}).join('');
+
+// plots
+const axis = t => ({title:t,showgrid:false,zerolinecolor:'rgba(255,255,255,.18)'});
+const layoutBase = {paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{color:'#c9cde0',family:'Inter,system-ui,sans-serif'},
+  margin:{l:56,r:20,t:10,b:50},hoverlabel:{bgcolor:'#12141f',bordercolor:'#333',font:{color:'#fff'}},
+  xaxis:axis(`PC1 (${(D.var[0]*100).toFixed(1)}%)`),yaxis:axis(`PC2 (${(D.var[1]*100).toFixed(1)}%)`),
+  legend:{orientation:'h',y:1.06,x:0}};
+const hover = p=>`<b>${p.PLAYER_NAME}</b>  #${p.RANK}<br>${p.TEAM_ABBREVIATION||''} · ${p.POSITION}<br>PTS ${fmt(p.PTS)} · REB ${fmt(p.REB)} · AST ${fmt(p.AST)}<br>STL ${fmt(p.STL)} · BLK ${fmt(p.BLK)} · 3PM ${fmt(p.FG3M)}`;
+function scatter(rows,color,name,labelN,opts={}){
+  const lab = new Set(rows.slice().sort((a,b)=>a.RANK-b.RANK).slice(0,labelN).map(p=>p.PLAYER_NAME));
+  const t = {type:'scatter',mode:'markers+text',name,x:rows.map(p=>p.PC1),y:rows.map(p=>p.PC2),
+    text:rows.map(p=>lab.has(p.PLAYER_NAME)?p.PLAYER_NAME.split(' ').slice(-1)[0]:''),textposition:'top center',textfont:{size:10,color:'#e8eaf3'},
+    marker:{color,size:opts.size||9,opacity:opts.op||.85,line:{width:opts.lw===undefined?1:opts.lw,color:'rgba(255,255,255,.55)'}}};
+  if(opts.nohover) t.hoverinfo='skip'; else { t.customdata=rows.map(hover); t.hovertemplate='%{customdata}<extra></extra>'; }
+  return t;
+}
+function drawMain(){
+  const traces = POS.map(pos=>scatter(P.filter(p=>p.POSITION===pos),COL[pos],pos,30));
+  if(document.getElementById('arrows').checked){
+    const maxPC = Math.max(...P.map(p=>Math.max(Math.abs(p.PC1),Math.abs(p.PC2))));
+    const s = maxPC*0.6;
+    Object.entries(D.loadings).forEach(([f,[a,b]])=>traces.push({type:'scatter',mode:'lines+text',x:[0,a*s],y:[0,b*s],text:['',f.replace('FG3M','3PM').replace('_PCT','%')],textposition:'top center',
+      line:{color:'rgba(255,255,255,.55)',width:1.5,dash:'dot'},textfont:{color:'#fff',size:11},showlegend:false,hoverinfo:'skip'}));
+  }
+  Plotly.react('p1',traces,layoutBase,{responsive:true,displaylogo:false});
+}
+document.getElementById('arrows').onchange = drawMain;
+document.getElementById('pgrid').innerHTML = POS.map(pos=>`<div class="card pc"><h3><i style="background:${COL[pos]};box-shadow:0 0 14px ${COL[pos]}"></i>${NAMES[pos]}</h3><div id="pp_${pos}" class="plot s"></div></div>`).join('');
+function drawPos(){
+  POS.forEach(pos=>{
+    const bg = scatter(P.filter(p=>p.POSITION!==pos),'rgba(140,146,170,.22)','Other',0,{size:6,op:1,lw:0,nohover:true});
+    const fg = scatter(P.filter(p=>p.POSITION===pos),COL[pos],pos,8);
+    const lay = JSON.parse(JSON.stringify(layoutBase)); lay.showlegend=false; lay.margin={l:48,r:12,t:6,b:44};
+    Plotly.react('pp_'+pos,[bg,fg],lay,{responsive:true,displaylogo:false});
+  });
+}
+</script>
+</body>
+</html>
